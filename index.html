@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/FIRST%20CALL%20SHO/Downloads/FC_RepairDesk_10.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC Repair Desk — Repair Management System</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F3EE;
+  --surface: #FFFFFF;
+  --surface2: #EEECE7;
+  --border: #E0DDD6;
+  --border2: #CBC8BF;
+  --text: #1A1916;
+  --text2: #6B6860;
+  --text3: #9E9C96;
+  --accent: #1A1916;
+  --accent-fg: #F5F3EE;
+  --blue: #2563EB;
+  --blue-bg: #EFF6FF;
+  --blue-text: #1D4ED8;
+  --amber: #D97706;
+  --amber-bg: #FFFBEB;
+  --amber-text: #92400E;
+  --green: #059669;
+  --green-bg: #ECFDF5;
+  --green-text: #065F46;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --red-text: #991B1B;
+  --purple: #7C3AED;
+  --purple-bg: #F5F3FF;
+  --purple-text: #4C1D95;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+input, select, textarea, button { font-family: 'DM Sans', sans-serif; font-size: 13px; }
+
+/* LOGIN */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 20% 50%, rgba(37,99,235,0.04) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(124,58,237,0.04) 0%, transparent 40%);
+}
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow-md);
+}
+.login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+.login-brand-icon {
+  width: 38px; height: 38px; background: var(--accent); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent-fg); font-size: 18px;
+}
+.login-brand-name { font-size: 18px; font-weight: 600; }
+.login-brand-name span { font-size: 12px; font-weight: 400; color: var(--text2); display: block; margin-top: -2px; }
+.login-title { font-size: 22px; font-weight: 600; margin-bottom: .25rem; }
+.login-sub { color: var(--text2); font-size: 13px; margin-bottom: 1.75rem; }
+.demo-box { background: var(--surface2); border-radius: var(--radius); padding: .75rem 1rem; margin-top: 1.25rem; }
+.demo-box p { font-size: 11px; font-weight: 600; color: var(--text2); margin-bottom: 6px; letter-spacing: .05em; text-transform: uppercase; }
+.demo-box .cred { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+.demo-box .cred code { font-family: 'DM Mono', monospace; color: var(--text); background: var(--surface); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border); }
+
+/* LAYOUT */
+.hidden { display: none !important; }
+#app { display: flex; height: 100vh; overflow: hidden; }
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.sidebar-top { padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent-fg); font-size: 15px; }
+.brand-name { font-size: 15px; font-weight: 600; }
+.sidebar-nav { padding: .75rem .75rem; flex: 1; overflow-y: auto; }
+.nav-section { font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: .08em; text-transform: uppercase; padding: .5rem .5rem .25rem; margin-top: .5rem; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: var(--radius);
+  cursor: pointer; color: var(--text2);
+  font-size: 13px; font-weight: 500;
+  transition: background .12s, color .12s;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--accent); color: var(--accent-fg); }
+.nav-item .icon { width: 18px; text-align: center; font-size: 15px; }
+.nav-badge { margin-left: auto; background: var(--red); color: #fff; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 10px; }
+.sidebar-footer {
+  padding: 1rem 1.25rem; border-top: 1px solid var(--border);
+}
+.user-row { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 11px; color: var(--text2); }
+.logout-btn { background: none; border: none; cursor: pointer; color: var(--text3); padding: 4px; border-radius: 4px; font-size: 16px; }
+.logout-btn:hover { color: var(--red); background: var(--red-bg); }
+
+/* MAIN */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.page-header {
+  padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border);
+  background: var(--surface); display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.page-title { font-size: 18px; font-weight: 600; }
+.page-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
+.page-body { flex: 1; overflow-y: auto; padding: 1.5rem 1.75rem; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+.stat-label { font-size: 11px; color: var(--text2); font-weight: 500; margin-bottom: 4px; }
+.stat-value { font-size: 24px; font-weight: 600; line-height: 1; margin-bottom: 3px; }
+.stat-sub { font-size: 11px; color: var(--text3); }
+
+/* CONTROLS */
+.controls { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 200px; padding: 8px 12px 8px 36px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+  position: relative;
+}
+.search-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-wrap .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 14px; pointer-events: none; }
+.search-input:focus { outline: none; border-color: var(--accent); }
+.filter-tabs { display: flex; gap: 4px; }
+.ftab { padding: 7px 14px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; background: var(--surface); color: var(--text2); transition: all .12s; }
+.ftab:hover { background: var(--surface2); color: var(--text); }
+.ftab.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+/* BUTTONS */
+.btn { padding: 8px 16px; font-size: 13px; font-weight: 500; border-radius: var(--radius); cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: all .12s; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--surface2); }
+.btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn-primary:hover { opacity: .88; }
+.btn-danger { background: var(--red-bg); color: var(--red-text); border-color: var(--red); }
+.btn-danger:hover { background: var(--red); color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+/* TABLE */
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+thead th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text2); background: var(--surface2); border-bottom: 1px solid var(--border); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--bg); }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
+.b-open { background: var(--blue-bg); color: var(--blue-text); }
+.b-open::before { background: var(--blue); }
+.b-prog { background: var(--amber-bg); color: var(--amber-text); }
+.b-prog::before { background: var(--amber); }
+.b-done { background: var(--green-bg); color: var(--green-text); }
+.b-done::before { background: var(--green); }
+.b-urg { background: var(--red-bg); color: var(--red-text); }
+.b-urg::before { background: var(--red); }
+.b-admin { background: var(--purple-bg); color: var(--purple-text); }
+.b-tech { background: var(--green-bg); color: var(--green-text); }
+.b-normal { background: var(--surface2); color: var(--text2); }
+
+/* STATUS SELECT */
+.status-select { font-size: 11px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+
+/* MODAL */
+.overlay {
+  position: fixed; inset: 0; background: rgba(26,25,22,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999; padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+.modal {
+  background: var(--surface); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 1.75rem;
+  width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-md);
+  animation: modalIn .15s ease;
+}
+@keyframes modalIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+.modal-title { font-size: 16px; font-weight: 600; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 20px; line-height: 1; padding: 0; }
+.modal-close:hover { color: var(--text); }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 11px; font-weight: 600; color: var(--text2); margin-bottom: 5px; letter-spacing: .04em; text-transform: uppercase; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 9px 12px; font-size: 13px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+.field textarea { resize: vertical; min-height: 72px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.err-msg { color: var(--red); font-size: 12px; margin-top: 8px; }
+
+/* CUSTOMER CARDS */
+.cust-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.cust-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; transition: box-shadow .15s; }
+.cust-card:hover { box-shadow: var(--shadow-md); }
+.cust-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: .75rem; }
+.cust-info { flex: 1; min-width: 0; }
+.cust-name { font-size: 15px; font-weight: 600; }
+.cust-contact { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.cust-stats { display: flex; gap: 16px; margin: .75rem 0; padding: .75rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cs-item { text-align: center; flex: 1; }
+.cs-val { font-size: 18px; font-weight: 600; }
+.cs-lab { font-size: 10px; color: var(--text2); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-top: 1px; }
+.cust-actions { display: flex; gap: 6px; }
+.note-list { margin-top: .75rem; }
+.note-item { background: var(--surface2); border-radius: var(--radius); padding: 8px 10px; margin-bottom: 6px; font-size: 12px; }
+.note-date { font-size: 10px; color: var(--text3); margin-top: 3px; }
+
+/* HISTORY LIST */
+.hist-list { border-top: 1px solid var(--border); }
+.hist-row { padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.hist-row:last-child { border-bottom: none; }
+.hist-id { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); min-width: 72px; }
+.hist-main { flex: 1; }
+.hist-device { font-weight: 500; font-size: 13px; }
+.hist-issue { font-size: 12px; color: var(--text2); }
+.hist-meta { text-align: right; font-size: 12px; color: var(--text2); }
+
+/* EMPLOYEE PAGE */
+.emp-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+
+/* OVERDUE */
+.overdue-cell { color: var(--red) !important; font-weight: 500; }
+
+
+/* BILLING */
+.inv-line { display:grid; grid-template-columns:1fr 80px 90px 30px; gap:8px; align-items:center; margin-bottom:6px; }
+.inv-line input { padding:7px 9px; font-size:12px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); color:var(--text); width:100%; }
+.b-paid { background:var(--green-bg); color:var(--green-text); }
+.b-unpaid { background:var(--red-bg); color:var(--red-text); }
+.b-partial { background:var(--amber-bg); color:var(--amber-text); }
+.inv-print { font-family:sans-serif; }
+.inv-print table { width:100%; border-collapse:collapse; }
+.inv-print th { background:#f5f5f5; padding:8px; text-align:left; font-size:12px; border:1px solid #ddd; }
+.inv-print td { padding:8px; font-size:12px; border:1px solid #ddd; }
+
+/* PRINT */
+@media print {
+  #app { display: none; }
+  .print-only { display: block !important; }
+  body { background: white; }
+}
+.print-only { display: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="data:image/jpeg;base64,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" style="width:48px;height:48px;object-fit:contain;border-radius:8px">
+      <div class="login-brand-name">FC Repair Desk<span>Repair Management System</span></div>
+    </div>
+    <div class="login-title">Welcome back</div>
+    <div class="login-sub">Sign in to continue to your workspace</div>
+    <div class="field"><label>Username</label><input id="l-user" placeholder="Enter username" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()"></div>
+    <div class="field"><label>Password</label><input id="l-pass" type="password" placeholder="Enter password" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()"></div>
+    <div id="l-err" class="err-msg hidden"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:.5rem;justify-content:center;padding:10px" onclick="doLogin()">Sign in →</button>
+    <div class="demo-box">
+      <p>Demo accounts</p>
+      <div class="cred"><span>Admin</span><code>admin / admin123</code></div>
+      <div class="cred"><span>Technician</span><code>arjun / tech123</code></div>
+      <div class="cred"><span>Technician</span><code>priya / tech123</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <div class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <img src="data:image/jpeg;base64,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" style="width:32px;height:32px;object-fit:contain;border-radius:6px">
+        <div class="brand-name">FC Repair Desk</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Workspace</div>
+      <div class="nav-item active" onclick="showPage(&#39;tickets&#39;,this)" id="nav-tickets">
+        <span class="icon">🎫</span> Tickets
+        <span class="nav-badge" id="open-count">0</span>
+      </div>
+      <div class="nav-item" onclick="showPage(&#39;customers&#39;,this)" id="nav-customers">
+        <span class="icon">👤</span> Customers
+      </div>
+      <div class="nav-item hidden" onclick="showPage(&#39;employees&#39;,this)" id="nav-employees">
+        <span class="icon">👥</span> Employees
+      </div>
+      <div class="nav-item" onclick="showPage(&#39;billing&#39;,this)" id="nav-billing">
+        <span class="icon">🧾</span> Billing &amp; Invoices
+      </div>
+      <div class="nav-section" id="nav-admin-section" style="display:none">Admin</div>
+      <div class="nav-item hidden" onclick="exportCSV()" id="nav-export">
+        <span class="icon">📤</span> Export CSV
+      </div>
+      <div class="nav-item hidden" onclick="printReport()" id="nav-print">
+        <span class="icon">🖨️</span> Print Report
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-row" style="margin-bottom:10px">
+        <div class="avatar" id="sb-avatar"></div>
+        <div class="user-info">
+          <div class="user-name" id="sb-name"></div>
+          <div class="user-role" id="sb-role"></div>
+        </div>
+      </div>
+      <button onclick="doLogout()" style="width:100%;padding:8px;font-size:13px;font-weight:600;border:1.5px solid var(--red);border-radius:var(--radius);background:var(--red-bg);color:var(--red-text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s" onmouseover="this.style.background=&#39;#dc2626&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;var(--red-bg)&#39;;this.style.color=&#39;var(--red-text)&#39;">
+        🚪 Sign Out
+      </button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- TICKETS PAGE -->
+    <div id="page-tickets">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Repair Tickets</div>
+          <div class="page-sub" id="tickets-sub"></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="exportCSV()" id="btn-export" style="display:none">📤 Export</button>
+          <button class="btn btn-primary" onclick="openNewTicket()">+ New Ticket</button>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="stats-grid" id="stats"></div>
+        <div class="controls">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="t-search" placeholder="Search by customer, device, or ticket ID..." oninput="renderTickets()">
+          </div>
+          <div class="filter-tabs">
+            <button class="ftab active" onclick="setTab(&#39;all&#39;,this)">All</button>
+            <button class="ftab" onclick="setTab(&#39;Open&#39;,this)">Open</button>
+            <button class="ftab" onclick="setTab(&#39;In Progress&#39;,this)">In Progress</button>
+            <button class="ftab" onclick="setTab(&#39;Done&#39;,this)">Done</button>
+            <button class="ftab" onclick="setTab(&#39;Urgent&#39;,this)">🔴 Urgent</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Ticket ID</th><th>Customer</th><th>Device / Issue</th>
+              <th>Technician</th><th>Status</th><th>Priority</th>
+              <th>Est. Completion</th><th>Cost</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="t-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS PAGE -->
+    <div id="page-customers" class="hidden">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Customers</div>
+          <div class="page-sub" id="cust-sub"></div>
+        </div>
+        <button class="btn btn-primary" onclick="openNewCustomer()">+ Add Customer</button>
+      </div>
+      <div class="page-body">
+        <div class="controls">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="c-search" placeholder="Search customers..." oninput="renderCustomers()">
+          </div>
+        </div>
+        <div class="cust-grid" id="cust-grid"></div>
+      </div>
+    </div>
+
+
+    <!-- BILLING PAGE -->
+    <div id="page-billing" class="hidden">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Billing &amp; Invoices</div>
+          <div class="page-sub" id="billing-sub">Manage payments and generate invoices</div>
+        </div>
+        <button class="btn btn-primary" onclick="openNewInvoice()">+ New Invoice</button>
+      </div>
+      <div class="page-body">
+        <div class="stats-grid" id="billing-stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+        <div class="controls">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="b-search" placeholder="Search invoices by customer or ID..." oninput="renderBilling()">
+          </div>
+          <div class="filter-tabs">
+            <button class="ftab active" onclick="setBillingTab(&#39;all&#39;,this)">All</button>
+            <button class="ftab" onclick="setBillingTab(&#39;Unpaid&#39;,this)">Unpaid</button>
+            <button class="ftab" onclick="setBillingTab(&#39;Paid&#39;,this)">Paid</button>
+            <button class="ftab" onclick="setBillingTab(&#39;Partial&#39;,this)">Partial</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Invoice #</th><th>Customer</th><th>Ticket</th><th>Items</th>
+              <th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Date</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="b-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPLOYEES PAGE -->
+    <div id="page-employees" class="hidden">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Employees</div>
+          <div class="page-sub">Manage team members and access</div>
+        </div>
+        <button class="btn btn-primary" onclick="openNewEmployee()">+ Add Employee</button>
+      </div>
+      <div class="page-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Employee</th><th>Username</th><th>Role</th>
+              <th>Assigned</th><th>Completed</th><th>Revenue</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="e-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- INVOICE MODAL -->
+<div id="m-invoice" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-invoice&#39;)">
+<div class="modal" style="max-width:580px">
+  <div class="modal-title">
+    <span id="mi-title">New Invoice</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-invoice&#39;)">✕</button>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Customer *</label>
+      <select id="mi-cust" onchange="miCustChange()"><option value="">— Select customer —</option></select>
+    </div>
+    <div class="field"><label>Linked Ticket</label>
+      <select id="mi-ticket"><option value="">— Select ticket (optional) —</option></select>
+    </div>
+  </div>
+  <div class="field"><label>Invoice Date</label><input type="date" id="mi-date"></div>
+  <div style="margin-bottom:12px">
+    <div style="font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Line Items</div>
+    <div id="mi-items"></div>
+    <button class="btn btn-sm" onclick="addLineItem()" style="margin-top:6px">+ Add Item</button>
+  </div>
+  <div style="background:var(--surface2);border-radius:var(--radius);padding:.75rem 1rem;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--text2)">Subtotal</span><span id="mi-subtotal">₹0</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+      <span style="color:var(--text2)">GST % <input type="number" id="mi-gst" value="18" min="0" max="100" style="width:44px;padding:2px 5px;border:1px solid var(--border);border-radius:4px;font-size:12px;margin-left:6px" oninput="calcTotal()"></span>
+      <span id="mi-gst-amt">₹0</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;border-top:1px solid var(--border);padding-top:6px;margin-top:4px"><span>Total</span><span id="mi-total">₹0</span></div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Amount Paid (₹)</label><input type="number" id="mi-paid" placeholder="0" min="0" oninput="calcTotal()"></div>
+    <div class="field"><label>Payment Method</label>
+      <select id="mi-method"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank Transfer</option><option>Cheque</option></select>
+    </div>
+  </div>
+  <div class="field"><label>Notes</label><textarea id="mi-notes" placeholder="Any payment notes or terms..."></textarea></div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-invoice&#39;)">Cancel</button>
+    <button class="btn btn-primary" onclick="saveInvoice()">Save Invoice</button>
+  </div>
+</div></div></div>
+
+<!-- INVOICE PRINT VIEW -->
+<div id="m-invoice-view" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-invoice-view&#39;)">
+<div class="modal" style="max-width:600px">
+  <div class="modal-title">
+    <span id="iv-title">Invoice</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-invoice-view&#39;)">✕</button>
+  </div>
+  <div id="iv-body"></div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-invoice-view&#39;)">Close</button>
+    <button class="btn" onclick="markPaid(currentInvoiceId)">Mark as Paid</button>
+    <button class="btn btn-primary" onclick="printInvoice(currentInvoiceId)">🖨️ Print Invoice</button>
+  </div>
+</div></div></div>
+
+<!-- TICKET MODAL -->
+<div id="m-ticket" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-ticket&#39;)">
+<div class="modal">
+  <div class="modal-title">
+    <span id="mt-title">New Repair Ticket</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-ticket&#39;)">✕</button>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Customer *</label>
+      <select id="mt-cust"><option value="">— Select customer —</option></select>
+    </div>
+    <div class="field"><label>Device *</label><input id="mt-device" placeholder="e.g. iPhone 14 Pro"></div>
+  </div>
+  <div class="field"><label>Issue Description</label><textarea id="mt-issue" placeholder="Describe the problem in detail..."></textarea></div>
+  <div class="grid2">
+    <div class="field"><label>Assign Technician</label><select id="mt-tech"></select></div>
+    <div class="field"><label>Priority</label>
+      <select id="mt-priority"><option>Normal</option><option>Urgent</option></select>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Estimated Completion</label><input type="date" id="mt-due"></div>
+    <div class="field"><label>Estimated Cost (₹)</label><input type="number" id="mt-cost-est" placeholder="0" min="0"></div>
+  </div>
+  <div class="field"><label>Actual / Billed Cost (₹)</label><input type="number" id="mt-cost-actual" placeholder="0" min="0"></div>
+  <div class="field"><label>Initial Note</label><textarea id="mt-note" placeholder="Any remarks from the customer or initial diagnosis..."></textarea></div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-ticket&#39;)">Cancel</button>
+    <button class="btn btn-primary" onclick="saveTicket()">Save Ticket</button>
+  </div>
+</div></div></div>
+
+<!-- CUSTOMER MODAL -->
+<div id="m-customer" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-customer&#39;)">
+<div class="modal">
+  <div class="modal-title">
+    <span id="mc-title">Add Customer</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-customer&#39;)">✕</button>
+  </div>
+  <div class="grid2">
+    <div class="field"><label>Full Name *</label><input id="mc-name" placeholder="e.g. Kavitha Suresh"></div>
+    <div class="field"><label>Phone *</label><input id="mc-phone" placeholder="e.g. 9876543210"></div>
+  </div>
+  <div class="field"><label>Email Address</label><input id="mc-email" placeholder="e.g. kavitha@email.com"></div>
+  <div class="field"><label>Address</label><textarea id="mc-addr" placeholder="Street, Area, City..."></textarea></div>
+  <div class="field"><label>Notes</label><textarea id="mc-note" placeholder="Any special notes about this customer..."></textarea></div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-customer&#39;)">Cancel</button>
+    <button class="btn btn-primary" onclick="saveCustomer()">Save Customer</button>
+  </div>
+</div></div></div>
+
+<!-- EMPLOYEE MODAL -->
+<div id="m-employee" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-employee&#39;)">
+<div class="modal" style="max-width:420px">
+  <div class="modal-title">
+    <span>Add Employee</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-employee&#39;)">✕</button>
+  </div>
+  <div class="field"><label>Full Name *</label><input id="me-name" placeholder="e.g. Meena Rajan"></div>
+  <div class="grid2">
+    <div class="field"><label>Role</label>
+      <select id="me-role"><option>Technician</option><option>Admin</option></select>
+    </div>
+    <div class="field"><label>Username *</label><input id="me-user" placeholder="e.g. meena"></div>
+  </div>
+  <div class="field"><label>Password *</label><input type="password" id="me-pass" placeholder="Set a password"></div>
+  <div id="me-err" class="err-msg hidden"></div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-employee&#39;)">Cancel</button>
+    <button class="btn btn-primary" onclick="saveEmployee()">Add Employee</button>
+  </div>
+</div></div></div>
+
+<!-- CUSTOMER DETAIL MODAL -->
+<div id="m-cdetail" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-cdetail&#39;)">
+<div class="modal" style="max-width:560px">
+  <div class="modal-title">
+    <span>Customer Profile</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-cdetail&#39;)">✕</button>
+  </div>
+  <div id="cdetail-body"></div>
+  <div style="margin-top:1rem;display:flex;gap:8px">
+    <input id="cd-note-input" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text)" placeholder="Add a note to this customer...">
+    <button class="btn" onclick="addCustomerNote()">Add Note</button>
+  </div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-cdetail&#39;)">Close</button>
+    <button class="btn btn-primary" id="cd-edit-btn">Edit Customer</button>
+  </div>
+</div></div></div>
+
+<!-- TICKET DETAIL MODAL -->
+<div id="m-tdetail" class="hidden">
+<div class="overlay" onclick="if(event.target===this)closeModal(&#39;m-tdetail&#39;)">
+<div class="modal" style="max-width:520px">
+  <div class="modal-title">
+    <span id="td-title">Ticket Details</span>
+    <button class="modal-close" onclick="closeModal(&#39;m-tdetail&#39;)">✕</button>
+  </div>
+  <div id="tdetail-body"></div>
+  <div style="margin-top:1rem;display:flex;gap:8px">
+    <input id="td-note-input" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text)" placeholder="Add update or technician note...">
+    <button class="btn" onclick="addTicketNote()">Add Note</button>
+  </div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal(&#39;m-tdetail&#39;)">Close</button>
+    <button class="btn" onclick="printJobSheet(detailTicketId)">📋 Job Sheet</button>
+    <button class="btn btn-primary" id="td-edit-btn">Edit Ticket</button>
+  </div>
+</div></div></div>
+
+<script>
+const TODAY = new Date().toISOString().split('T')[0];
+let currentUser = null;
+let ticketTab = 'all';
+let editingTicket = null;
+let editingCustomer = null;
+let detailCustomerId = null;
+let detailTicketId = null;
+
+let employees = [
+  {id:'e1',name:'Admin User',username:'admin',password:'admin123',role:'Admin',bg:'#F5F3FF',fg:'#4C1D95'},
+  {id:'e2',name:'Arjun Kumar',username:'arjun',password:'tech123',role:'Technician',bg:'#ECFDF5',fg:'#065F46'},
+  {id:'e3',name:'Priya Meena',username:'priya',password:'tech123',role:'Technician',bg:'#ECFDF5',fg:'#065F46'},
+  {id:'e4',name:'Kiran Raj',username:'kiran',password:'tech123',role:'Technician',bg:'#ECFDF5',fg:'#065F46'},
+  {id:'e5',name:'Meena Suresh',username:'meena',password:'tech123',role:'Technician',bg:'#ECFDF5',fg:'#065F46'},
+];
+let customers = [
+  {id:'c1',name:'Kavitha Suresh',phone:'9876543210',email:'kavitha@gmail.com',addr:'Anna Nagar, Chennai',notes:[{text:'Prefers original parts only. Do not use local replacements.',date:'2026-04-10'}],created:'2026-04-08'},
+  {id:'c2',name:'Mohan Raj',phone:'9123456789',email:'mohan@gmail.com',addr:'T Nagar, Chennai',notes:[],created:'2026-04-09'},
+  {id:'c3',name:'Lakshmi Venkat',phone:'9988776655',email:'lakshmi@email.com',addr:'Adyar, Chennai',notes:[{text:'Regular customer — apply 10% loyalty discount on labor.',date:'2026-04-05'}],created:'2026-03-20'},
+  {id:'c4',name:'Ravi Kumar',phone:'9000112233',email:'ravi@email.com',addr:'Velachery, Chennai',notes:[],created:'2026-04-12'},
+  {id:'c5',name:'Anita Balaji',phone:'9345678901',email:'anita@email.com',addr:'Porur, Chennai',notes:[],created:'2026-04-12'},
+];
+let tickets = [
+  {id:'TKT-001',custId:'c1',device:'Samsung Galaxy S22',issue:'Screen cracked — full display replacement needed',techId:'e2',status:'In Progress',priority:'Urgent',due:'2026-04-20',costEst:2500,costActual:0,notes:[{text:'Part ordered from supplier. ETA 2 days.',date:'2026-04-11'},{text:'Part received. Starting repair.',date:'2026-04-13'}],created:'2026-04-10'},
+  {id:'TKT-002',custId:'c2',device:'MacBook Pro 2021',issue:'Not charging — MagSafe port damaged',techId:'e3',status:'Open',priority:'Normal',due:'2026-04-22',costEst:800,costActual:0,notes:[],created:'2026-04-11'},
+  {id:'TKT-003',custId:'c3',device:'HP Pavilion Laptop',issue:'Screen flickering intermittently',techId:'e4',status:'Done',priority:'Normal',due:'2026-04-15',costEst:1200,costActual:1100,notes:[{text:'Fixed by replacing display cable. Tested — stable.',date:'2026-04-09'}],created:'2026-04-08'},
+  {id:'TKT-004',custId:'c4',device:'iPhone 13',issue:'Battery draining unusually fast',techId:'e5',status:'Open',priority:'Normal',due:'2026-04-23',costEst:600,costActual:0,notes:[],created:'2026-04-12'},
+  {id:'TKT-005',custId:'c5',device:'OnePlus 11',issue:'Speaker not producing sound',techId:'e2',status:'In Progress',priority:'Normal',due:'2026-04-19',costEst:900,costActual:0,notes:[{text:'Internal speaker physically damaged. Sourcing part.',date:'2026-04-12'}],created:'2026-04-12'},
+];
+let tCounter = 6;
+
+function initials(n){ return n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
+function getCust(id){ return customers.find(c=>c.id===id)||{name:'Unknown',phone:''}; }
+function getEmp(id){ return employees.find(e=>e.id===id)||{name:'Unassigned'}; }
+function isOverdue(t){ return t.status!=='Done' && t.due && t.due < TODAY; }
+function fmt(d){ if(!d) return '—'; const [y,m,dd]=d.split('-'); return `${dd}/${m}/${y}`; }
+
+function doLogin(){
+  const u = document.getElementById('l-user').value.trim();
+  const p = document.getElementById('l-pass').value;
+  const emp = employees.find(e=>e.username===u && e.password===p);
+  const err = document.getElementById('l-err');
+  if(!emp){ err.textContent='Invalid username or password.'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden');
+  currentUser = emp;
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('sb-name').textContent = emp.name;
+  document.getElementById('sb-role').textContent = emp.role;
+  const av = document.getElementById('sb-avatar');
+  av.textContent = initials(emp.name);
+  av.style.background = emp.bg; av.style.color = emp.fg;
+  if(emp.role==='Admin'){
+    document.getElementById('nav-employees').classList.remove('hidden');
+    document.getElementById('nav-export').classList.remove('hidden');
+    document.getElementById('nav-print').classList.remove('hidden');
+    document.getElementById('nav-admin-section').style.display='';
+    document.getElementById('btn-export').style.display='';
+  }
+  renderAll();
+}
+
+function doLogout(){
+  currentUser = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('l-user').value='';
+  document.getElementById('l-pass').value='';
+  document.getElementById('nav-employees').classList.add('hidden');
+  document.getElementById('nav-export').classList.add('hidden');
+  document.getElementById('nav-print').classList.add('hidden');
+  document.getElementById('nav-admin-section').style.display='none';
+  document.getElementById('btn-export').style.display='none';
+}
+
+function showPage(page, el){
+  ['tickets','customers','employees'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  if(page==='customers') renderCustomers();
+  if(page==='employees') renderEmployees();
+  if(page==='billing') renderBilling();
+}
+
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+
+function renderAll(){ renderTickets(); }
+
+function renderStats(){
+  const open = tickets.filter(t=>t.status==='Open').length;
+  const prog = tickets.filter(t=>t.status==='In Progress').length;
+  const done = tickets.filter(t=>t.status==='Done').length;
+  const urg  = tickets.filter(t=>t.priority==='Urgent'&&t.status!=='Done').length;
+  const rev  = tickets.reduce((a,t)=>a+t.costActual,0);
+  document.getElementById('open-count').textContent = open;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Total Tickets</div><div class="stat-value">${tickets.length}</div><div class="stat-sub">All time</div></div>
+    <div class="stat-card"><div class="stat-label">Open</div><div class="stat-value" style="color:var(--blue)">${open}</div><div class="stat-sub">Awaiting work</div></div>
+    <div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-value" style="color:var(--amber)">${prog}</div><div class="stat-sub">Being repaired</div></div>
+    <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value" style="color:var(--green)">${done}</div><div class="stat-sub">Done</div></div>
+    <div class="stat-card"><div class="stat-label">Revenue</div><div class="stat-value">₹${rev.toLocaleString()}</div><div class="stat-sub">${urg} urgent active</div></div>
+  `;
+  document.getElementById('tickets-sub').textContent = `${tickets.length} total · ${open} open · ${prog} in progress`;
+}
+
+function setTab(t, el){
+  ticketTab = t;
+  document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderTickets();
+}
+
+function renderTickets(){
+  renderStats();
+  const q = document.getElementById('t-search').value.toLowerCase();
+  const myOnly = currentUser.role === 'Technician';
+  let list = tickets.filter(t=>{
+    const matchTab = ticketTab==='all' || (ticketTab==='Urgent'?t.priority==='Urgent'&&t.status!=='Done':t.status===ticketTab);
+    const cust = getCust(t.custId);
+    const matchQ = !q || (cust.name+t.device+t.id+t.issue).toLowerCase().includes(q);
+    const matchMy = !myOnly || t.techId===currentUser.id;
+    return matchTab && matchQ && matchMy;
+  });
+  document.getElementById('t-tbody').innerHTML = list.map(t=>{
+    const cust = getCust(t.custId);
+    const tech = getEmp(t.techId);
+    const od = isOverdue(t);
+    return `<tr>
+      <td><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text2)">${t.id}</span></td>
+      <td>
+        <span style="font-weight:600">${cust.name}</span><br>
+        <span style="font-size:11px;color:var(--text2)">${cust.phone}</span>
+      </td>
+      <td>
+        <span style="font-weight:500">${t.device}</span><br>
+        <span style="font-size:11px;color:var(--text2)">${t.issue.slice(0,45)}${t.issue.length>45?'…':''}</span>
+      </td>
+      <td style="font-size:13px">${tech.name}</td>
+      <td><span class="badge ${t.status==='Open'?'b-open':t.status==='In Progress'?'b-prog':'b-done'}">${t.status}</span></td>
+      <td>${t.priority==='Urgent'?'<span class="badge b-urg">Urgent</span>':'<span class="badge b-normal">Normal</span>'}</td>
+      <td class="${od?'overdue-cell':''}" style="font-size:12px">${fmt(t.due)}${od?' ⚑':''}</td>
+      <td style="font-size:13px">${t.costActual?'<span style="color:var(--green);font-weight:600">₹'+t.costActual.toLocaleString()+'</span>':'<span style="color:var(--text2)">Est ₹'+(t.costEst||0).toLocaleString()+'</span>'}</td>
+      <td style="white-space:nowrap;display:flex;gap:6px;align-items:center">
+        <button class="btn btn-sm" onclick="openTicketDetail('${t.id}')">View</button>
+        <button class="btn btn-sm" onclick="printJobSheet('${t.id}')" title="Print Job Sheet">📋</button>
+        <select class="status-select" onchange="changeStatus('${t.id}',this.value)">
+          <option ${t.status==='Open'?'selected':''}>Open</option>
+          <option ${t.status==='In Progress'?'selected':''}>In Progress</option>
+          <option ${t.status==='Done'?'selected':''}>Done</option>
+        </select>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function changeStatus(id, val){
+  const t = tickets.find(x=>x.id===id);
+  if(t) t.status = val;
+  renderTickets();
+}
+
+function openNewTicket(){
+  editingTicket = null;
+  document.getElementById('mt-title').textContent = 'New Repair Ticket';
+  const cs = document.getElementById('mt-cust');
+  cs.innerHTML = '<option value="">— Select customer —</option>' + customers.map(c=>`<option value="${c.id}">${c.name} — ${c.phone}</option>`).join('');
+  const ts = document.getElementById('mt-tech');
+  ts.innerHTML = '<option value="">Unassigned</option>' + employees.filter(e=>e.role==='Technician').map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+  ['mt-device','mt-issue','mt-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mt-priority').selectedIndex=0;
+  document.getElementById('mt-due').value='';
+  document.getElementById('mt-cost-est').value='';
+  document.getElementById('mt-cost-actual').value='';
+  document.getElementById('m-ticket').classList.remove('hidden');
+}
+
+function openEditTicket(id){
+  editingTicket = id;
+  const t = tickets.find(x=>x.id===id);
+  document.getElementById('mt-title').textContent = 'Edit Ticket — '+id;
+  const cs = document.getElementById('mt-cust');
+  cs.innerHTML = '<option value="">— Select customer —</option>' + customers.map(c=>`<option value="${c.id}" ${c.id===t.custId?'selected':''}>${c.name} — ${c.phone}</option>`).join('');
+  const ts = document.getElementById('mt-tech');
+  ts.innerHTML = '<option value="">Unassigned</option>' + employees.filter(e=>e.role==='Technician').map(e=>`<option value="${e.id}" ${e.id===t.techId?'selected':''}>${e.name}</option>`).join('');
+  document.getElementById('mt-device').value = t.device;
+  document.getElementById('mt-issue').value = t.issue;
+  document.getElementById('mt-priority').value = t.priority;
+  document.getElementById('mt-due').value = t.due||'';
+  document.getElementById('mt-cost-est').value = t.costEst||'';
+  document.getElementById('mt-cost-actual').value = t.costActual||'';
+  document.getElementById('mt-note').value = '';
+  closeModal('m-tdetail');
+  document.getElementById('m-ticket').classList.remove('hidden');
+}
+
+function saveTicket(){
+  const custId = document.getElementById('mt-cust').value;
+  const device = document.getElementById('mt-device').value.trim();
+  if(!custId||!device){ alert('Please select a customer and enter the device.'); return; }
+  const note = document.getElementById('mt-note').value.trim();
+  if(editingTicket){
+    const t = tickets.find(x=>x.id===editingTicket);
+    t.custId=custId; t.device=device;
+    t.issue=document.getElementById('mt-issue').value;
+    t.techId=document.getElementById('mt-tech').value;
+    t.priority=document.getElementById('mt-priority').value;
+    t.due=document.getElementById('mt-due').value;
+    t.costEst=parseFloat(document.getElementById('mt-cost-est').value)||0;
+    t.costActual=parseFloat(document.getElementById('mt-cost-actual').value)||0;
+    if(note) t.notes.push({text:note, date:TODAY});
+  } else {
+    tickets.unshift({
+      id:'TKT-'+String(tCounter).padStart(3,'0'),
+      custId, device,
+      issue: document.getElementById('mt-issue').value,
+      techId: document.getElementById('mt-tech').value,
+      status:'Open',
+      priority: document.getElementById('mt-priority').value,
+      due: document.getElementById('mt-due').value,
+      costEst: parseFloat(document.getElementById('mt-cost-est').value)||0,
+      costActual: parseFloat(document.getElementById('mt-cost-actual').value)||0,
+      notes: note?[{text:note, date:TODAY}]:[],
+      created: TODAY
+    });
+    tCounter++;
+  }
+  closeModal('m-ticket');
+  renderTickets();
+}
+
+function openTicketDetail(id){
+  detailTicketId = id;
+  const t = tickets.find(x=>x.id===id);
+  const cust = getCust(t.custId);
+  const tech = getEmp(t.techId);
+  const od = isOverdue(t);
+  document.getElementById('td-title').textContent = t.id;
+  document.getElementById('tdetail-body').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+      <div>
+        <div style="font-size:16px;font-weight:600">${cust.name}</div>
+        <div style="font-size:12px;color:var(--text2)">${cust.phone} · ${cust.email||'no email'}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <span class="badge ${t.status==='Open'?'b-open':t.status==='In Progress'?'b-prog':'b-done'}">${t.status}</span>
+        ${t.priority==='Urgent'?'<span class="badge b-urg">Urgent</span>':''}
+      </div>
+    </div>
+    <div style="background:var(--surface2);border-radius:var(--radius);padding:.75rem 1rem;margin-bottom:1rem">
+      <div style="font-weight:600;margin-bottom:3px">${t.device}</div>
+      <div style="font-size:13px;color:var(--text2)">${t.issue}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem">
+      <div><div style="font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Technician</div><div style="font-size:13px">${tech.name}</div></div>
+      <div><div style="font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Created</div><div style="font-size:13px">${fmt(t.created)}</div></div>
+      <div><div style="font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Est. Completion</div><div style="font-size:13px${od?';color:var(--red)':''}">${fmt(t.due)}${od?' (Overdue)':''}</div></div>
+      <div><div style="font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Cost</div><div style="font-size:13px">Est ₹${(t.costEst||0).toLocaleString()} · <span style="color:var(--green);font-weight:600">Billed ₹${(t.costActual||0).toLocaleString()}</span></div></div>
+    </div>
+    <div style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem">Notes & Updates (${t.notes.length})</div>
+    <div>${t.notes.length ? t.notes.map(n=>`<div class="note-item">${n.text}<div class="note-date">${n.date}</div></div>`).join('') : '<div style="font-size:12px;color:var(--text3)">No notes yet.</div>'}</div>
+  `;
+  document.getElementById('td-edit-btn').onclick = ()=>openEditTicket(id);
+  document.getElementById('m-tdetail').classList.remove('hidden');
+}
+
+function addTicketNote(){
+  const inp = document.getElementById('td-note-input');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  const t = tickets.find(x=>x.id===detailTicketId);
+  t.notes.push({text:txt, date:TODAY});
+  inp.value = '';
+  openTicketDetail(detailTicketId);
+}
+
+function renderCustomers(){
+  const q = document.getElementById('c-search').value.toLowerCase();
+  const list = customers.filter(c=>!q||(c.name+c.phone+c.email).toLowerCase().includes(q));
+  document.getElementById('cust-sub').textContent = customers.length+' customers registered';
+  document.getElementById('cust-grid').innerHTML = list.map(c=>{
+    const ct = tickets.filter(t=>t.custId===c.id);
+    const active = ct.filter(t=>t.status!=='Done').length;
+    const spent = ct.reduce((a,t)=>a+t.costActual,0);
+    return `<div class="cust-card">
+      <div class="cust-header">
+        <div class="avatar" style="width:42px;height:42px;background:#EFF6FF;color:#1D4ED8;font-size:13px;font-weight:600">${initials(c.name)}</div>
+        <div class="cust-info">
+          <div class="cust-name">${c.name}</div>
+          <div class="cust-contact">${c.phone}${c.email?' · '+c.email:''}</div>
+          <div class="cust-contact" style="margin-top:1px">${c.addr||''}</div>
+        </div>
+      </div>
+      <div class="cust-stats">
+        <div class="cs-item"><div class="cs-val">${ct.length}</div><div class="cs-lab">Tickets</div></div>
+        <div class="cs-item"><div class="cs-val" style="color:var(--amber)">${active}</div><div class="cs-lab">Active</div></div>
+        <div class="cs-item"><div class="cs-val" style="color:var(--green)">₹${spent.toLocaleString()}</div><div class="cs-lab">Spent</div></div>
+      </div>
+      <div class="cust-actions">
+        <button class="btn btn-sm" onclick="openCustomerDetail('${c.id}')">View Profile</button>
+        ${currentUser.role==='Admin'?`<button class="btn btn-sm" onclick="editCustomer('${c.id}')">Edit</button>`:''}
+        <button class="btn btn-sm btn-primary" onclick="quickTicket('${c.id}')">+ Ticket</button>
+      </div>
+      ${c.notes.length?`<div class="note-list"><div class="note-item">${c.notes[c.notes.length-1].text}</div></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function openNewCustomer(){
+  editingCustomer = null;
+  document.getElementById('mc-title').textContent = 'Add Customer';
+  ['mc-name','mc-phone','mc-email','mc-addr','mc-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('m-customer').classList.remove('hidden');
+}
+
+function editCustomer(id){
+  editingCustomer = id;
+  const c = customers.find(x=>x.id===id);
+  document.getElementById('mc-title').textContent = 'Edit Customer';
+  document.getElementById('mc-name').value = c.name;
+  document.getElementById('mc-phone').value = c.phone;
+  document.getElementById('mc-email').value = c.email||'';
+  document.getElementById('mc-addr').value = c.addr||'';
+  document.getElementById('mc-note').value = '';
+  closeModal('m-cdetail');
+  document.getElementById('m-customer').classList.remove('hidden');
+}
+
+function saveCustomer(){
+  const name = document.getElementById('mc-name').value.trim();
+  const phone = document.getElementById('mc-phone').value.trim();
+  if(!name||!phone){ alert('Name and phone are required.'); return; }
+  const note = document.getElementById('mc-note').value.trim();
+  if(editingCustomer){
+    const c = customers.find(x=>x.id===editingCustomer);
+    c.name=name; c.phone=phone;
+    c.email=document.getElementById('mc-email').value;
+    c.addr=document.getElementById('mc-addr').value;
+    if(note) c.notes.push({text:note, date:TODAY});
+  } else {
+    customers.push({
+      id:'c'+Date.now(), name, phone,
+      email:document.getElementById('mc-email').value,
+      addr:document.getElementById('mc-addr').value,
+      notes:note?[{text:note, date:TODAY}]:[],
+      created:TODAY
+    });
+  }
+  closeModal('m-customer');
+  renderCustomers();
+}
+
+function openCustomerDetail(id){
+  detailCustomerId = id;
+  const c = customers.find(x=>x.id===id);
+  const ct = tickets.filter(t=>t.custId===id);
+  const spent = ct.reduce((a,t)=>a+t.costActual,0);
+  document.getElementById('cdetail-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.25rem">
+      <div class="avatar" style="width:50px;height:50px;background:#EFF6FF;color:#1D4ED8;font-size:16px;font-weight:600">${initials(c.name)}</div>
+      <div>
+        <div style="font-size:18px;font-weight:600">${c.name}</div>
+        <div style="font-size:12px;color:var(--text2)">${c.phone} · ${c.email||'no email'}</div>
+        <div style="font-size:12px;color:var(--text2)">${c.addr||'No address'}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1.25rem">
+      <div class="stat-card" style="padding:.75rem"><div class="stat-label">Total Visits</div><div class="stat-value" style="font-size:20px">${ct.length}</div></div>
+      <div class="stat-card" style="padding:.75rem"><div class="stat-label">Active</div><div class="stat-value" style="font-size:20px;color:var(--amber)">${ct.filter(t=>t.status!=='Done').length}</div></div>
+      <div class="stat-card" style="padding:.75rem"><div class="stat-label">Total Spent</div><div class="stat-value" style="font-size:20px;color:var(--green)">₹${spent.toLocaleString()}</div></div>
+    </div>
+    ${c.notes.length?`<div style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem">Customer Notes</div>`+c.notes.map(n=>`<div class="note-item">${n.text}<div class="note-date">${n.date}</div></div>`).join(''):''}
+    <div style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin:1rem 0 .5rem">Repair History (${ct.length})</div>
+    <div class="hist-list">${ct.length ? ct.map(t=>`
+      <div class="hist-row">
+        <div class="hist-id">${t.id}</div>
+        <div class="hist-main">
+          <div class="hist-device">${t.device}</div>
+          <div class="hist-issue">${t.issue.slice(0,60)}${t.issue.length>60?'…':''}</div>
+        </div>
+        <div class="hist-meta">
+          <span class="badge ${t.status==='Open'?'b-open':t.status==='In Progress'?'b-prog':'b-done'}">${t.status}</span><br>
+          <span style="color:var(--green);font-weight:600">₹${t.costActual||t.costEst||0}</span>
+        </div>
+      </div>`).join('') : '<div style="font-size:12px;color:var(--text3);padding:.75rem 0">No tickets yet.</div>'}</div>
+  `;
+  document.getElementById('cd-edit-btn').onclick = ()=>editCustomer(id);
+  document.getElementById('m-cdetail').classList.remove('hidden');
+}
+
+function addCustomerNote(){
+  const inp = document.getElementById('cd-note-input');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  const c = customers.find(x=>x.id===detailCustomerId);
+  c.notes.push({text:txt, date:TODAY});
+  inp.value = '';
+  openCustomerDetail(detailCustomerId);
+}
+
+function quickTicket(custId){
+  closeModal('m-cdetail');
+  openNewTicket();
+  document.getElementById('mt-cust').value = custId;
+}
+
+function renderEmployees(){
+  document.getElementById('e-tbody').innerHTML = employees.map(e=>{
+    const assigned = tickets.filter(t=>t.techId===e.id).length;
+    const done = tickets.filter(t=>t.techId===e.id&&t.status==='Done').length;
+    const rev = tickets.filter(t=>t.techId===e.id).reduce((a,t)=>a+t.costActual,0);
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar" style="width:32px;height:32px;background:${e.bg};color:${e.fg};font-size:11px">${initials(e.name)}</div>
+          <span style="font-weight:600">${e.name}</span>
+        </div>
+      </td>
+      <td><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text2)">${e.username}</span></td>
+      <td><span class="badge ${e.role==='Admin'?'b-admin':'b-tech'}">${e.role}</span></td>
+      <td>${assigned}</td>
+      <td>${done}</td>
+      <td style="color:var(--green);font-weight:600">₹${rev.toLocaleString()}</td>
+      <td>${e.id===currentUser.id?'<span style="font-size:11px;color:var(--text3)">You</span>':`<button class="btn btn-sm btn-danger" onclick="removeEmployee('${e.id}')">Remove</button>`}</td>
+    </tr>`;
+  }).join('');
+}
+
+function openNewEmployee(){
+  ['me-name','me-user','me-pass'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('me-role').selectedIndex=0;
+  document.getElementById('me-err').classList.add('hidden');
+  document.getElementById('m-employee').classList.remove('hidden');
+}
+
+function saveEmployee(){
+  const name = document.getElementById('me-name').value.trim();
+  const username = document.getElementById('me-user').value.trim();
+  const password = document.getElementById('me-pass').value;
+  const err = document.getElementById('me-err');
+  if(!name||!username||!password){ err.textContent='All fields are required.'; err.classList.remove('hidden'); return; }
+  if(employees.find(e=>e.username===username)){ err.textContent='Username already taken.'; err.classList.remove('hidden'); return; }
+  const role = document.getElementById('me-role').value;
+  employees.push({id:'e'+Date.now(), name, username, password, role, bg: role==='Admin'?'#F5F3FF':'#ECFDF5', fg: role==='Admin'?'#4C1D95':'#065F46'});
+  closeModal('m-employee');
+  renderEmployees();
+}
+
+function removeEmployee(id){
+  if(!confirm('Remove this employee? This cannot be undone.')) return;
+  employees = employees.filter(e=>e.id!==id);
+  renderEmployees();
+}
+
+function exportCSV(){
+  const rows = [['ID','Customer','Phone','Device','Issue','Technician','Status','Priority','Est Completion','Est Cost','Actual Cost','Notes','Created']];
+  tickets.forEach(t=>{
+    const c = getCust(t.custId);
+    const tech = getEmp(t.techId);
+    rows.push([t.id,c.name,c.phone,t.device,t.issue,tech.name,t.status,t.priority,t.due||'',t.costEst||0,t.costActual||0,t.notes.map(n=>n.text).join(' | '),t.created]);
+  });
+  const csv = rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'fc_repair_tickets_'+TODAY+'.csv';
+  a.click();
+}
+
+function printReport(){
+  const win = window.open('','_blank');
+  win.document.write(`<html><head><title>FC Repair Desk Report</title><style>body{font-family:sans-serif;font-size:12px;color:#111}h1{font-size:16px;margin-bottom:4px}p{color:#666;margin-bottom:16px}table{width:100%;border-collapse:collapse}th{text-align:left;padding:6px 8px;background:#f5f5f5;border:1px solid #ddd;font-size:11px}td{padding:6px 8px;border:1px solid #ddd;font-size:11px}.card{border:1px solid #ddd;border-radius:6px;padding:10px;margin-bottom:10px}</style></head><body>`);
+  win.document.write(`<h1>FC Repair Desk — Ticket Report</h1><p>Generated: ${TODAY} · Total tickets: ${tickets.length}</p>`);
+  win.document.write(`<table><thead><tr><th>ID</th><th>Customer</th><th>Device</th><th>Issue</th><th>Tech</th><th>Status</th><th>Priority</th><th>Due</th><th>Cost</th></tr></thead><tbody>`);
+  tickets.forEach(t=>{
+    const c = getCust(t.custId);
+    const tech = getEmp(t.techId);
+    win.document.write(`<tr><td>${t.id}</td><td>${c.name}</td><td>${t.device}</td><td>${t.issue}</td><td>${tech.name}</td><td>${t.status}</td><td>${t.priority}</td><td>${t.due||'—'}</td><td>₹${t.costActual||t.costEst||0}</td></tr>`);
+  });
+  win.document.write(`</tbody></table></body></html>`);
+  win.document.close();
+  win.print();
+}
+
+// ========== BILLING ==========
+let invoices = [
+  {id:'INV-001',custId:'c3',ticketId:'TKT-003',date:'2026-04-09',items:[{desc:'Screen cable replacement',qty:1,rate:800},{desc:'Labor charges',qty:1,rate:300}],gst:18,paid:1100,method:'Cash',notes:'',status:'Paid'},
+  {id:'INV-002',custId:'c1',ticketId:'TKT-001',date:'2026-04-13',items:[{desc:'Display unit - Samsung S22',qty:1,rate:2000},{desc:'Labor',qty:1,rate:500}],gst:18,paid:0,method:'UPI',notes:'Awaiting part delivery',status:'Unpaid'},
+];
+let iCounter = 3;
+let billingTab = 'all';
+let currentInvoiceId = null;
+let lineItems = [];
+
+function calcInvTotal(items, gstPct){
+  const sub = items.reduce((a,i)=>a+(i.qty*i.rate),0);
+  const gstAmt = Math.round(sub * gstPct / 100);
+  return {sub, gstAmt, total: sub+gstAmt};
+}
+
+function getInvStatus(inv){
+  const {total} = calcInvTotal(inv.items, inv.gst);
+  if(inv.paid >= total) return 'Paid';
+  if(inv.paid > 0) return 'Partial';
+  return 'Unpaid';
+}
+
+function setBillingTab(t, el){
+  billingTab = t;
+  document.querySelectorAll('#page-billing .ftab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderBilling();
+}
+
+function renderBilling(){
+  const q = document.getElementById('b-search').value.toLowerCase();
+  let list = invoices.filter(inv=>{
+    const c = getCust(inv.custId);
+    const s = getInvStatus(inv);
+    const matchTab = billingTab==='all' || s===billingTab;
+    const matchQ = !q || (c.name+inv.id).toLowerCase().includes(q);
+    return matchTab && matchQ;
+  });
+
+  const totalRev = invoices.reduce((a,inv)=>{ const {total}=calcInvTotal(inv.items,inv.gst); return a+total; },0);
+  const totalPaid = invoices.reduce((a,inv)=>a+inv.paid,0);
+  const unpaid = invoices.filter(inv=>getInvStatus(inv)==='Unpaid').length;
+  const partial = invoices.filter(inv=>getInvStatus(inv)==='Partial').length;
+  document.getElementById('billing-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Total Invoiced</div><div class="stat-value">₹${totalRev.toLocaleString()}</div><div class="stat-sub">${invoices.length} invoices</div></div>
+    <div class="stat-card"><div class="stat-label">Collected</div><div class="stat-value" style="color:var(--green)">₹${totalPaid.toLocaleString()}</div></div>
+    <div class="stat-card"><div class="stat-label">Outstanding</div><div class="stat-value" style="color:var(--red)">₹${(totalRev-totalPaid).toLocaleString()}</div><div class="stat-sub">${unpaid} unpaid · ${partial} partial</div></div>
+    <div class="stat-card"><div class="stat-label">Invoices</div><div class="stat-value">${invoices.length}</div></div>
+  `;
+  document.getElementById('billing-sub').textContent = invoices.length+' invoices · ₹'+totalRev.toLocaleString()+' total billed';
+
+  document.getElementById('b-tbody').innerHTML = list.map(inv=>{
+    const c = getCust(inv.custId);
+    const {sub, gstAmt, total} = calcInvTotal(inv.items, inv.gst);
+    const bal = total - inv.paid;
+    const status = getInvStatus(inv);
+    return `<tr>
+      <td><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text2)">${inv.id}</span></td>
+      <td><span style="font-weight:600">${c.name}</span><br><span style="font-size:11px;color:var(--text2)">${c.phone}</span></td>
+      <td><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text2)">${inv.ticketId||'—'}</span></td>
+      <td style="font-size:12px;color:var(--text2)">${inv.items.length} item${inv.items.length!==1?'s':''}</td>
+      <td style="font-weight:600">₹${total.toLocaleString()}</td>
+      <td style="color:var(--green);font-weight:600">₹${inv.paid.toLocaleString()}</td>
+      <td style="color:${bal>0?'var(--red)':'var(--green)'};font-weight:600">₹${bal.toLocaleString()}</td>
+      <td><span class="badge ${status==='Paid'?'b-paid':status==='Partial'?'b-partial':'b-unpaid'}">${status}</span></td>
+      <td style="font-size:12px;color:var(--text2)">${fmt(inv.date)}</td>
+      <td style="white-space:nowrap;display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="viewInvoice('${inv.id}')">View</button>
+        <button class="btn btn-sm btn-primary" onclick="printInvoice('${inv.id}')">🖨️</button>
+        ${status!=='Paid'?`<button class="btn btn-sm" onclick="markPaid('${inv.id}')">✓ Paid</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function openNewInvoice(){
+  lineItems = [{desc:'',qty:1,rate:0}];
+  document.getElementById('mi-title').textContent = 'New Invoice';
+  document.getElementById('mi-date').value = TODAY;
+  document.getElementById('mi-gst').value = '18';
+  document.getElementById('mi-paid').value = '';
+  document.getElementById('mi-notes').value = '';
+  document.getElementById('mi-method').selectedIndex = 0;
+  const cs = document.getElementById('mi-cust');
+  cs.innerHTML = '<option value="">— Select customer —</option>' + customers.map(c=>`<option value="${c.id}">${c.name} — ${c.phone}</option>`).join('');
+  document.getElementById('mi-ticket').innerHTML = '<option value="">— No ticket linked —</option>';
+  renderLineItems();
+  document.getElementById('m-invoice').classList.remove('hidden');
+}
+
+function miCustChange(){
+  const custId = document.getElementById('mi-cust').value;
+  const ts = document.getElementById('mi-ticket');
+  const custTickets = tickets.filter(t=>t.custId===custId);
+  ts.innerHTML = '<option value="">— No ticket linked —</option>' + custTickets.map(t=>`<option value="${t.id}">${t.id} — ${t.device}</option>`).join('');
+}
+
+function renderLineItems(){
+  document.getElementById('mi-items').innerHTML = lineItems.map((item,i)=>`
+    <div class="inv-line">
+      <input placeholder="Description" value="${item.desc}" oninput="lineItems[${i}].desc=this.value">
+      <input type="number" placeholder="Qty" value="${item.qty}" min="1" oninput="lineItems[${i}].qty=parseFloat(this.value)||1;calcTotal()">
+      <input type="number" placeholder="Rate ₹" value="${item.rate||''}" min="0" oninput="lineItems[${i}].rate=parseFloat(this.value)||0;calcTotal()">
+      <button onclick="removeLineItem(${i})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;padding:0">✕</button>
+    </div>
+  `).join('');
+  calcTotal();
+}
+
+function addLineItem(){ lineItems.push({desc:'',qty:1,rate:0}); renderLineItems(); }
+function removeLineItem(i){ if(lineItems.length===1)return; lineItems.splice(i,1); renderLineItems(); }
+
+function calcTotal(){
+  const gstPct = parseFloat(document.getElementById('mi-gst').value)||0;
+  const sub = lineItems.reduce((a,i)=>a+(i.qty*i.rate),0);
+  const gstAmt = Math.round(sub*gstPct/100);
+  const total = sub+gstAmt;
+  document.getElementById('mi-subtotal').textContent = '₹'+sub.toLocaleString();
+  document.getElementById('mi-gst-amt').textContent = '₹'+gstAmt.toLocaleString();
+  document.getElementById('mi-total').textContent = '₹'+total.toLocaleString();
+}
+
+function saveInvoice(){
+  const custId = document.getElementById('mi-cust').value;
+  if(!custId){ alert('Please select a customer.'); return; }
+  const validItems = lineItems.filter(i=>i.desc.trim());
+  if(!validItems.length){ alert('Please add at least one line item.'); return; }
+  const inv = {
+    id:'INV-'+String(iCounter).padStart(3,'0'),
+    custId,
+    ticketId: document.getElementById('mi-ticket').value,
+    date: document.getElementById('mi-date').value||TODAY,
+    items: validItems,
+    gst: parseFloat(document.getElementById('mi-gst').value)||0,
+    paid: parseFloat(document.getElementById('mi-paid').value)||0,
+    method: document.getElementById('mi-method').value,
+    notes: document.getElementById('mi-notes').value,
+    status:'Unpaid'
+  };
+  invoices.unshift(inv);
+  iCounter++;
+  closeModal('m-invoice');
+  renderBilling();
+}
+
+function viewInvoice(id){
+  currentInvoiceId = id;
+  const inv = invoices.find(x=>x.id===id);
+  const c = getCust(inv.custId);
+  const {sub, gstAmt, total} = calcInvTotal(inv.items, inv.gst);
+  const bal = total - inv.paid;
+  const status = getInvStatus(inv);
+  document.getElementById('iv-title').textContent = inv.id;
+  document.getElementById('iv-body').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem">
+      <div>
+        <div style="font-size:16px;font-weight:700">${c.name}</div>
+        <div style="font-size:12px;color:var(--text2)">${c.phone} · ${c.email||''}</div>
+        <div style="font-size:12px;color:var(--text2)">${c.addr||''}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text2)">${inv.id}</div>
+        <div style="font-size:12px;color:var(--text2)">Date: ${fmt(inv.date)}</div>
+        ${inv.ticketId?`<div style="font-size:12px;color:var(--text2)">Ticket: ${inv.ticketId}</div>`:''}
+        <span class="badge ${status==='Paid'?'b-paid':status==='Partial'?'b-partial':'b-unpaid'}" style="margin-top:4px">${status}</span>
+      </div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:1rem">
+      <thead><tr style="background:var(--surface2)">
+        <th style="padding:8px 10px;text-align:left;font-size:11px;border:1px solid var(--border)">Description</th>
+        <th style="padding:8px 10px;text-align:center;font-size:11px;border:1px solid var(--border)">Qty</th>
+        <th style="padding:8px 10px;text-align:right;font-size:11px;border:1px solid var(--border)">Rate</th>
+        <th style="padding:8px 10px;text-align:right;font-size:11px;border:1px solid var(--border)">Amount</th>
+      </tr></thead>
+      <tbody>${inv.items.map(item=>`
+        <tr>
+          <td style="padding:8px 10px;font-size:13px;border:1px solid var(--border)">${item.desc}</td>
+          <td style="padding:8px 10px;font-size:13px;text-align:center;border:1px solid var(--border)">${item.qty}</td>
+          <td style="padding:8px 10px;font-size:13px;text-align:right;border:1px solid var(--border)">₹${item.rate.toLocaleString()}</td>
+          <td style="padding:8px 10px;font-size:13px;text-align:right;border:1px solid var(--border)">₹${(item.qty*item.rate).toLocaleString()}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <div style="display:flex;justify-content:flex-end">
+      <div style="min-width:220px">
+        <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:var(--text2)"><span>Subtotal</span><span>₹${sub.toLocaleString()}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:var(--text2)"><span>GST (${inv.gst}%)</span><span>₹${gstAmt.toLocaleString()}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:15px;font-weight:700;border-top:2px solid var(--border);margin-top:4px"><span>Total</span><span>₹${total.toLocaleString()}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:var(--green);font-weight:600"><span>Paid (${inv.method})</span><span>₹${inv.paid.toLocaleString()}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px;font-weight:700;color:${bal>0?'var(--red)':'var(--green)'}"><span>Balance Due</span><span>₹${bal.toLocaleString()}</span></div>
+      </div>
+    </div>
+    ${inv.notes?`<div style="margin-top:.75rem;font-size:12px;color:var(--text2);background:var(--surface2);padding:.6rem .9rem;border-radius:var(--radius)">Note: ${inv.notes}</div>`:''}
+  `;
+  document.getElementById('m-invoice-view').classList.remove('hidden');
+}
+
+function markPaid(id){
+  const inv = invoices.find(x=>x.id===id);
+  const {total} = calcInvTotal(inv.items, inv.gst);
+  inv.paid = total;
+  closeModal('m-invoice-view');
+  renderBilling();
+}
+
+function printInvoice(id){
+  const inv = invoices.find(x=>x.id===id);
+  const c = getCust(inv.custId);
+  const {sub, gstAmt, total} = calcInvTotal(inv.items, inv.gst);
+  const bal = total - inv.paid;
+  const status = getInvStatus(inv);
+  const salesperson = currentUser ? currentUser.name : 'Staff';
+  const win = window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>${inv.id} — FC Repair Desk</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;color:#111;background:#fff}
+    .page{max-width:720px;margin:0 auto;padding:36px 40px}
+    .header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:18px;border-bottom:3px solid #cc0000;margin-bottom:24px}
+    .brand-logo{width:64px;height:64px;object-fit:contain}
+    .brand-text{margin-left:12px}
+    .brand-name{font-size:22px;font-weight:800;color:#cc0000;letter-spacing:-0.5px}
+    .brand-tag{font-size:11px;color:#666;margin-top:2px}
+    .brand-contact{font-size:11px;color:#444;margin-top:6px;line-height:1.6}
+    .inv-meta{text-align:right}
+    .inv-label{font-size:24px;font-weight:800;color:#cc0000;letter-spacing:-0.5px}
+    .inv-num{font-size:14px;font-weight:600;color:#333;margin-top:2px}
+    .inv-date{font-size:12px;color:#666;margin-top:2px}
+    .status-badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:6px;background:${status==='Paid'?'#ECFDF5':'#FEF2F2'};color:${status==='Paid'?'#065F46':'#991B1B'};border:1px solid ${status==='Paid'?'#6EE7B7':'#FCA5A5'}}
+    .section{margin-bottom:20px}
+    .section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#888;margin-bottom:6px}
+    .bill-to{background:#f8f8f8;border:1px solid #eee;border-radius:6px;padding:12px 16px}
+    .bill-name{font-size:15px;font-weight:700}
+    .bill-info{font-size:12px;color:#555;margin-top:3px;line-height:1.6}
+    table{width:100%;border-collapse:collapse;margin-bottom:0}
+    thead th{background:#cc0000;color:#fff;padding:9px 12px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em}
+    tbody td{padding:9px 12px;font-size:13px;border-bottom:1px solid #eee}
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:nth-child(even){background:#fafafa}
+    .totals-wrap{display:flex;justify-content:flex-end;margin-top:16px}
+    .totals-box{width:260px;border:1px solid #eee;border-radius:6px;overflow:hidden}
+    .tot-row{display:flex;justify-content:space-between;padding:7px 14px;font-size:12px;color:#555;border-bottom:1px solid #eee}
+    .tot-final{display:flex;justify-content:space-between;padding:10px 14px;font-size:15px;font-weight:800;background:#1a1916;color:#fff}
+    .tot-paid{display:flex;justify-content:space-between;padding:7px 14px;font-size:12px;color:#059669;font-weight:600;border-bottom:1px solid #eee}
+    .tot-bal{display:flex;justify-content:space-between;padding:9px 14px;font-size:13px;font-weight:700;color:${bal>0?'#dc2626':'#059669'};background:${bal>0?'#FEF2F2':'#ECFDF5'}}
+    .notes-box{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;font-size:12px;color:#555}
+    /* SIGNATURE SECTION */
+    .sig-section{margin-top:36px;padding-top:20px;border-top:1px dashed #ccc}
+    .sig-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+    .sig-box{text-align:center}
+    .sig-line{border-top:1.5px solid #333;margin:48px 12px 8px;position:relative}
+    .sig-name{font-size:12px;font-weight:700;color:#333}
+    .sig-role{font-size:10px;color:#888;margin-top:2px}
+    .sig-prefill{font-size:11px;color:#555;margin-top:4px;font-style:italic}
+    .footer{margin-top:28px;padding-top:14px;border-top:1px solid #eee;text-align:center;font-size:10px;color:#aaa;line-height:1.7}
+    @media print{
+      body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .page{padding:20px 24px}
+    }
+  </style></head><body>
+  <div class="page">
+    <div class="header">
+      <div style="display:flex;align-items:flex-start">
+        <img class="brand-logo" src="${logo_b64}">
+        <div class="brand-text">
+          <div class="brand-name">FC REPAIR DESK</div>
+          <div class="brand-tag">First Call — Professional Repair Services</div>
+          <div class="brand-contact">📞 Contact: _______________ | 📧 Email: _______________<br>📍 Address: _______________________________________________</div>
+        </div>
+      </div>
+      <div class="inv-meta">
+        <div class="inv-label">INVOICE</div>
+        <div class="inv-num">${inv.id}</div>
+        <div class="inv-date">Date: ${fmt(inv.date)}</div>
+        ${inv.ticketId?`<div class="inv-date">Job Sheet: ${inv.ticketId}</div>`:''}
+        <div><span class="status-badge">${status}</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+      <div class="section">
+        <div class="section-label">Bill To</div>
+        <div class="bill-to">
+          <div class="bill-name">${c.name}</div>
+          <div class="bill-info">${c.phone}${c.email?'<br>'+c.email:''}<br>${c.addr||''}</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Payment Info</div>
+        <div class="bill-to">
+          <div class="bill-info">Method: <strong>${inv.method}</strong><br>Sales Person: <strong>${salesperson}</strong>${inv.ticketId?'<br>Ticket Ref: <strong>'+inv.ticketId+'</strong>':''}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Services &amp; Parts</div>
+      <table>
+        <thead><tr><th>#</th><th>Description</th><th style="text-align:center">Qty</th><th style="text-align:right">Rate (₹)</th><th style="text-align:right">Amount (₹)</th></tr></thead>
+        <tbody>${inv.items.map((item,i)=>`<tr><td style="color:#888;font-size:12px">${i+1}</td><td>${item.desc}</td><td style="text-align:center">${item.qty}</td><td style="text-align:right">${item.rate.toLocaleString()}</td><td style="text-align:right;font-weight:600">${(item.qty*item.rate).toLocaleString()}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="totals-wrap">
+        <div class="totals-box">
+          <div class="tot-row"><span>Subtotal</span><span>₹${sub.toLocaleString()}</span></div>
+          <div class="tot-row"><span>GST (${inv.gst}%)</span><span>₹${gstAmt.toLocaleString()}</span></div>
+          <div class="tot-final"><span>TOTAL</span><span>₹${total.toLocaleString()}</span></div>
+          <div class="tot-paid"><span>Paid (${inv.method})</span><span>₹${inv.paid.toLocaleString()}</span></div>
+          <div class="tot-bal"><span>Balance Due</span><span>₹${bal.toLocaleString()}</span></div>
+        </div>
+      </div>
+    </div>
+
+    ${inv.notes?`<div class="section"><div class="section-label">Notes / Terms</div><div class="notes-box">${inv.notes}</div></div>`:''}
+
+    <div class="sig-section">
+      <div class="sig-grid">
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Sales Person Signature</div>
+          <div class="sig-prefill">${salesperson}</div>
+          <div class="sig-role">Authorized Signatory</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Customer Signature</div>
+          <div class="sig-prefill">${c.name}</div>
+          <div class="sig-role">I accept the above charges</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Company Stamp</div>
+          <div class="sig-prefill">&nbsp;</div>
+          <div class="sig-role">Official Seal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Thank you for choosing FC Repair Desk — First Call Professional Services<br>
+      All repairs carry a 30-day warranty on parts and labour · Goods once sold will not be taken back
+    </div>
+  </div>
+  </body></html>`);
+  win.document.close();
+  setTimeout(()=>win.print(), 400);
+}
+
+function printJobSheet(ticketId){
+  const t = tickets.find(x=>x.id===ticketId);
+  if(!t){ alert('Ticket not found'); return; }
+  const c = getCust(t.custId);
+  const tech = getEmp(t.techId);
+  const salesperson = currentUser ? currentUser.name : 'Staff';
+  const win = window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Job Sheet ${t.id}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;color:#111;background:#fff}
+    .page{max-width:720px;margin:0 auto;padding:32px 36px}
+    .header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:3px solid #cc0000;margin-bottom:20px}
+    .brand-logo{width:58px;height:58px;object-fit:contain}
+    .brand-name{font-size:20px;font-weight:800;color:#cc0000}
+    .brand-tag{font-size:11px;color:#666;margin-top:1px}
+    .js-label{font-size:22px;font-weight:800;color:#1a1916;text-align:right}
+    .js-num{font-size:13px;font-weight:600;color:#cc0000;text-align:right;margin-top:2px}
+    .js-date{font-size:11px;color:#666;text-align:right;margin-top:2px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+    .field-box{border:1px solid #ddd;border-radius:6px;padding:10px 14px}
+    .field-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#cc0000;margin-bottom:5px}
+    .field-value{font-size:13px;font-weight:600;color:#111}
+    .field-value.light{font-weight:400;color:#444}
+    .issue-box{border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin-bottom:16px;min-height:70px}
+    .checklist{border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin-bottom:16px}
+    .check-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+    .check-item{display:flex;align-items:center;gap:6px;font-size:12px}
+    .check-box{width:13px;height:13px;border:1.5px solid #999;border-radius:2px;flex-shrink:0}
+    .status-bar{display:flex;gap:0;margin-bottom:16px;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+    .status-step{flex:1;padding:8px 4px;text-align:center;font-size:11px;font-weight:600;border-right:1px solid #ddd;background:#f8f8f8;color:#aaa}
+    .status-step:last-child{border-right:none}
+    .status-step.active{background:#cc0000;color:#fff}
+    .cost-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+    .cost-table th{background:#1a1916;color:#fff;padding:8px 12px;font-size:11px;text-align:left}
+    .cost-table td{padding:8px 12px;font-size:12px;border-bottom:1px solid #eee}
+    .cost-table tr:last-child td{border-bottom:none;font-weight:700}
+    .sig-section{margin-top:28px;padding-top:18px;border-top:1px dashed #bbb}
+    .sig-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+    .sig-box{text-align:center}
+    .sig-line{border-top:1.5px solid #333;margin:52px 10px 8px}
+    .sig-name{font-size:12px;font-weight:700;color:#333}
+    .sig-role{font-size:10px;color:#888;margin-top:2px}
+    .sig-pre{font-size:11px;color:#555;font-style:italic;margin-top:3px}
+    .terms{margin-top:20px;padding:10px 14px;background:#f8f8f8;border-radius:6px;font-size:10px;color:#888;line-height:1.8}
+    .terms strong{color:#555}
+    .footer{margin-top:18px;text-align:center;font-size:10px;color:#bbb;border-top:1px solid #eee;padding-top:12px}
+    @media print{
+      body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .page{padding:18px 22px}
+    }
+  </style></head><body>
+  <div class="page">
+    <div class="header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img class="brand-logo" src="${logo_b64}">
+        <div>
+          <div class="brand-name">FC REPAIR DESK</div>
+          <div class="brand-tag">First Call — Professional Repair Services</div>
+          <div style="font-size:10px;color:#555;margin-top:5px">📞 _______________ | 📍 _______________________________________________</div>
+        </div>
+      </div>
+      <div>
+        <div class="js-label">JOB SHEET</div>
+        <div class="js-num">${t.id}</div>
+        <div class="js-date">Date In: ${fmt(t.created)}</div>
+        <div class="js-date">Est. Ready: ${fmt(t.due)}</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="field-box" style="margin-bottom:12px">
+          <div class="field-label">Customer Name</div>
+          <div class="field-value">${c.name}</div>
+        </div>
+        <div class="field-box" style="margin-bottom:12px">
+          <div class="field-label">Phone</div>
+          <div class="field-value">${c.phone}</div>
+        </div>
+        <div class="field-box">
+          <div class="field-label">Email / Address</div>
+          <div class="field-value light">${c.email||'—'}</div>
+        </div>
+      </div>
+      <div>
+        <div class="field-box" style="margin-bottom:12px">
+          <div class="field-label">Device</div>
+          <div class="field-value">${t.device}</div>
+        </div>
+        <div class="field-box" style="margin-bottom:12px">
+          <div class="field-label">Assigned Technician</div>
+          <div class="field-value">${tech.name}</div>
+        </div>
+        <div class="field-box">
+          <div class="field-label">Priority</div>
+          <div class="field-value" style="color:${t.priority==='Urgent'?'#dc2626':'#059669'}">${t.priority}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-label" style="margin-bottom:6px">Problem Reported by Customer</div>
+    <div class="issue-box">
+      <div style="font-size:13px;color:#333">${t.issue}</div>
+    </div>
+
+    <div class="checklist">
+      <div class="field-label" style="margin-bottom:10px">Device Condition Checklist (tick on receipt)</div>
+      <div class="check-grid">
+        ${['Screen intact','Back cover intact','Charging port OK','Buttons working','SIM tray present','Memory card present','Earphones included','Charger included','Case / cover','Battery present','Camera lens OK','Speaker working'].map(item=>`<div class="check-item"><div class="check-box"></div><span>${item}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="field-label" style="margin-bottom:8px">Customer Assets / Accessories Received</div>
+    <table class="cost-table" style="margin-bottom:16px">
+      <thead><tr>
+        <th style="width:32px">#</th>
+        <th>Item / Accessory</th>
+        <th style="width:90px;text-align:center">Condition</th>
+        <th style="width:60px;text-align:center">Received</th>
+        <th style="width:60px;text-align:center">Returned</th>
+        <th>Remarks</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Device — ${t.device}</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>2</td><td>Charger / Adapter</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>3</td><td>Battery</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>4</td><td>Back Cover / Case</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>5</td><td>SIM Card / Tray</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>6</td><td>Memory Card</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>7</td><td>Earphones / Headset</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>8</td><td>USB Cable / Data Cable</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>9</td><td>Screen Protector</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+        <tr><td>10</td><td>Other: ___________________________</td><td style="text-align:center">___________</td><td style="text-align:center">☐</td><td style="text-align:center">☐</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="field-label" style="margin-bottom:8px">Repair Status</div>
+    <div class="status-bar">
+      ${['Received','Diagnosed','Parts Ordered','In Repair','Testing','Ready','Delivered'].map(s=>`<div class="status-step ${t.status==='In Progress'&&s==='In Repair'||t.status==='Open'&&s==='Received'||t.status==='Done'&&s==='Ready'?'active':''}">${s}</div>`).join('')}
+    </div>
+
+    <div class="field-label" style="margin-bottom:8px">Estimated Cost</div>
+    <table class="cost-table">
+      <thead><tr><th>Description</th><th style="text-align:right">Amount (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>Parts / Spares</td><td style="text-align:right">_______________</td></tr>
+        <tr><td>Labour Charges</td><td style="text-align:right">_______________</td></tr>
+        <tr><td style="font-weight:700">Total Estimate</td><td style="text-align:right;font-size:14px">₹${(t.costEst||0).toLocaleString()}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sig-section">
+      <div class="sig-grid">
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Sales Person / Staff</div>
+          <div class="sig-pre">${salesperson}</div>
+          <div class="sig-role">Received by</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Customer Signature</div>
+          <div class="sig-pre">${c.name}</div>
+          <div class="sig-role">I agree to the terms below</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Technician</div>
+          <div class="sig-pre">${tech.name}</div>
+          <div class="sig-role">Assigned technician</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="terms">
+      <strong>Terms & Conditions:</strong><br>
+      1. FC Repair Desk is not responsible for data loss during repair. Please back up your data before submission.<br>
+      2. Uncollected devices after 30 days will attract a storage fee of ₹50/day.<br>
+      3. A 30-day warranty is provided on parts replaced. Labour warranty: 15 days.<br>
+      4. Estimated cost may vary based on diagnosis. Customer will be informed before proceeding.<br>
+      5. FC Repair Desk is not liable for pre-existing damage not reported at the time of submission.
+    </div>
+
+    <div class="footer">FC Repair Desk — First Call Professional Services | Job Sheet ${t.id} | ${fmt(t.created)}</div>
+  </div>
+  </body></html>`);
+  win.document.close();
+  setTimeout(()=>win.print(), 400);
+}
+
+// ========== END BILLING ==========
+
+
+</script>
+
+
+</body></html>
